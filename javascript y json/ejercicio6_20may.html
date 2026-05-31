@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    
+        // Vislualizar por cada alumno su nombre y su nota
+
+        let text ='{"alumnos":[' +
+        '{"nombre":"Luis","nota":7}' +
+        '{"nombre":"Ana","nota":8}' +
+        '{"nombre":"Pedro","nota":9}]' +
+        '}';
+
+        alumnos = JSON.parse(text);
+
+        function visualizarAlumnos(){
+            for(let i=0; i<alumnos.alumnos.length; i++){
+                document.write("Nombre: " + alumnos.alumnos[i].nombre + " Nota: " + alumnos.alumnos[i].nota + "<br>");
+            }
+        }
+
+        visualizarAlumnos();
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        //1.-) Dado un array de objetos que representan productos, cada uno con su precio y cantidad, calcula el costo total
+        // de la compra multiplicando ambos valores y sumándolos.
+
+        const carrito = [ 
+            { producto: "Camisa", precio: 20, cantidad: 2 }, 
+            { producto: "Zapatos", precio: 50, cantidad: 1 },
+            { producto: "Calcetines", precio: 5, cantidad: 3 } 
+        ];
+
+        function calcularTotal(carrito) {
+        let total = 0;
+        for (let i = 0; i < carrito.length; i++) {
+            total += carrito[i].precio * carrito[i].cantidad;
+        }
+        return total;
+        }
+
+        document.write(calcularTotal(carrito));
+
+    </script>
+
+</body>
+</html>

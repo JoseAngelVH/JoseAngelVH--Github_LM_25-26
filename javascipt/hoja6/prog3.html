@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+
+        //  3.-) Crea una función que recorra un array de objetos (productos de tecnología) 
+        // y retorne el objeto completo que tenga el precio más alto.
+
+        const inventario = [
+            { articulo: "Mouse", precio: 25 },
+            { articulo: "Teclado", precio: 45 },
+            { articulo: "Monitor", precio: 200 },
+            { articulo: "Auriculares", precio: 60 }
+        ];
+
+        function productoMasCaro(inventario) {
+            let productoMasCaro = "";
+            let precioMasAlto = 0;
+            for (let i = 0; i < inventario.length; i++) {
+                if (inventario[i].precio > precioMasAlto) {
+                    precioMasAlto = inventario[i].precio;
+                    productoMasCaro = inventario[i];
+                }
+            }
+            return productoMasCaro;
+        }
+
+        const resultado = productoMasCaro(inventario);
+        document.write("El producto más caro es: " + resultado.articulo + " con un precio de $"  +resultado.precio);
+    </script>
+
+</body>
+</html>

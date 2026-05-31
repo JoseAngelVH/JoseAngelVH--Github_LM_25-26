@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>JavaScript Class Inheritance</h1>
+
+<p id="demo"></p>
+
+<script>
+class Persona {
+  constructor(nombre, apellido, edad) {
+    this.firstName = nombre;
+    this.lastName = apellido;
+    this.age = edad;
+  }
+  fullName() {
+    return this.first,Name + " " + this.lastName;
+  }
+}
+
+const persona1 = new Persona("Peter", "Brown", 25);
+const persona2 = new Persona("Luisa", "Martinez", 20);
+document.write(persona1.fullName);
+document.write(persona2.fullName);
+</script>
+
+</body>
+</html>

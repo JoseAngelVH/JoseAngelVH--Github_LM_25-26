@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Declarar una sestrucutra json cpn los nombres y pagos a distintos empleados, un empleados puede tener varios pagos. 
+        // A) Por cada empleado visualizar la media de sus pagos.
+        // B) Visualizar el nombre del empleado que optenga mayor media.
+        // C) Obtener una superlista solos con los pagos y visualizar la superlista.
+
+        let empleados = {
+            "Jose": [1000, 1200, 1100],
+            "Juan": [1500, 1600],
+            "Maria": [900, 950, 1000]
+        };
+
+        
+        function mediaPagos(empleados){
+            let medias = {};
+            for (let empleado in empleados) {
+                let pagos = empleados[empleado];
+                let suma = pagos.reduce((a, b) => a + b, 0);
+                medias[empleado] = suma / pagos.length;
+            }
+            return medias;
+        }
+
+        function empleadoMayorMedia(medias) {
+            let mayorEmpleado = "";
+            let mayorMedia = 0;
+            for (let empleado in medias) {
+                if (medias[empleado] > mayorMedia) {
+                    mayorMedia = medias[empleado];
+                    mayorEmpleado = empleado;
+                }
+            }
+            return mayorEmpleado;
+        }
+
+        function superlistaPagos(empleados) {
+            let superlista = [];
+            for (let empleado in empleados) {
+                superlista = superlista.concat(empleados[empleado]);
+            }
+            return superlista;
+        }
+
+        let medias = mediaPagos(empleados);
+        document.write("Medias de pagos por empleado: " + JSON.stringify(medias) + "<br>");
+        document.write("Empleado con mayor media: " + empleadoMayorMedia(medias) + "<br>");
+        document.write("Superlista de pagos: " + JSON.stringify(superlistaPagos(empleados)) + "<br>");
+        
+
+    </script>
+</body>
+</html>

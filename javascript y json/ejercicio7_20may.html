@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="mostrarEmpleados()">Mostrar</button>
+
+    <script>
+        const jsonEmpleados = '[' +
+        '{"nombre":"Carlos","salario":2000,"departamento":"Ventas"},' +
+        '{"nombre":"Lucia","salario":3500,"departamento":"TI"},' +
+        '{"nombre":"Miguel","salario":2800,"departamento":"Marketing"},' + 
+        '{"nombre":"Sofia","salario":4200,"departamento":"TI"}' +
+        ']';
+
+        const empleados = JSON.parse(jsonEmpleados);
+
+        function mostrarEmpleados(){
+            for(let i=0; i<empleados.length; i++){
+                document.write("Nombre: " + empleados[i].nombre + " Salario: " + empleados[i].salario + " Departamento: " + empleados[i].departamento + "<br>");
+            }
+        }
+
+    </script>
+</body>
+</html>

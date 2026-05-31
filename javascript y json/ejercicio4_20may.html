@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let textoJSON = '{"nombre": "Scott","color": "Negro","macho":true,"edad": 5}';
+        const perro = JSON.parse(textoJSON);
+        
+        // A
+        let claves = Object.keys(perro); // claves = ["nombre", "color", "macho", "edad"]
+        for(let i=0; i< claves.length; i++){
+        let clave = claves[i];
+        document.write(perro[clave] + " ");
+        }
+        document.write("<br>");
+
+
+        // B
+        let valores = Object.values(perro); // valores = ["Scott", "Negro", true, 5];
+        for(let i=0; i< valores.length; i++){
+        document.write(valores[i] + " ");
+        }
+        document.write("<br>");
+        
+
+        // C
+        for (let clave in perro){
+        document.write(perro[clave] + " ");
+        }
+        document.write("<br>");
+
+
+        // D
+        Object.entries(perro).forEach(([key, value]) => {
+        document.write(value + " ");
+        });
+        document.write("<br>");
+
+        // E
+        for(const [key, value] of Object.entries(perro)){
+        document.write(value + " ");
+        }
+
+    </script>
+</body>
+</html>

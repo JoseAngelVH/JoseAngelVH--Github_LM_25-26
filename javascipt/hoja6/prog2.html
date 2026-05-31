@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        //2.-) Dado un array de objetos (personas), crea una función que reciba el array y una edad mínima. Debe retornar un
+        //array con los nombres de las personas que sean mayores o iguales a esa edad.
+        
+        const usuarios = [ 
+            { nombre: "Ana", edad: 25 }, 
+            { nombre: "Luis", edad: 17 }, 
+            { nombre: "María", edad: 30 }, 
+            { nombre:"Juan", edad: 19 } 
+        ];
+
+        function mayoroigualedad(usuarios){
+            let mayoroigual = [];
+            for(let i = 0; i < usuarios.length; i++) {
+                if(usuarios[i].edad >= 18){
+                    mayoroigual.push(usuarios[i].nombre);
+                }
+
+            }
+            return mayoroigual;
+        }
+
+        document.write(mayoroigualedad(usuarios));
+
+
+    </script>
+
+</body>
+</html>

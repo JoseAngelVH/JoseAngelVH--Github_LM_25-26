@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>JavaScript Objects</h1>
+<h2>Object Methods</h2>
+<p>A method is a function definition stored as a property value.</p>
+
+<p id="demo"></p>
+
+<script>
+
+    // Guardar los dos objetos en un array
+
+    let personas = []
+
+    const persona1 = {
+    firstName: "John",
+    lastName: "Doe",
+    age: 50,
+    fullName: function() {
+        return this.firstName + " " + this.lastName;
+        personas.push(persona1)
+    }
+    };
+
+    const persona2 = {
+    firstName: "Jose",
+    lastName: "Vega",
+    age: 19,
+    fullName: function() {
+        return this.firstName + " " + this.lastName;
+        personas.push(persona2)
+    }
+    };
+
+    const persona3 = {
+    firstName: "Pepe",
+    lastName: "Fernandez",
+    age: 30,
+    fullName: function() {
+        return this.firstName + " " + this.lastName;
+        personas.push(persona3)
+    }
+    };
+
+    document.getElementById("demo").innerHTML = persona1.fullName() + persona2.fullName() + persona3.fullName();
+</script>
+</body>
+</html>

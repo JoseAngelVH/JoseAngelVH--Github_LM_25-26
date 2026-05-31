@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // En la primera funcion visualizar los nombres
+        // En la segunda funcion visualizar las notas de cada alumno
+        // En la tercera funcion visualizar la suma de las notas de cada alumno
+        // En la cuarta funcion visualizar la media de las notas de cada alumno
+        const alumnos = [
+            ["Ana",[8,7,9]],
+            ["Luis",[5,6,7]],
+            ["Pedro",[10,9,8]]
+        ]
+
+        function visualizarNombres(){
+            for(let i=0; i<alumnos.length; i++){
+                document.write(alumnos[i][0] + " ");
+            }
+            document.write("<br>");
+        }
+
+        function visualizarNotas(){
+            for(let i=0; i<alumnos.length; i++){
+                document.write(alumnos[i][1] + " ");
+            }
+            document.write("<br>");
+        }
+
+        function visualizarSumaNotas(){
+            for(let i=0; i<alumnos.length; i++){
+                let suma = 0;
+                for(let j=0; j<alumnos[i][1].length; j++){
+                    suma += alumnos[i][1][j];
+                }
+                document.write(suma + " ");
+            }
+            document.write("<br>");
+        }
+
+        function visualizarMediaNotas(){
+            for(let i=0; i<alumnos.length; i++){
+                let suma = 0;
+                for(let j=0; j<alumnos[i][1].length; j++){
+                    suma += alumnos[i][1][j];
+                }
+                let media = suma / alumnos[i][1].length;
+                document.write(media + " ");
+            }
+        }
+
+        visualizarNombres();
+        visualizarNotas();
+        visualizarSumaNotas();
+        visualizarMediaNotas();
+
+
+    </script>
+</body>
+</html>

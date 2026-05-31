@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- Se pide por tecldo un numero entero, lugo un boton que diga calcular y cuando le de al boton de calcular, se visualice si es par o impar, 
+    despues dos 2 botener uno que ponga par y otro impar y que visualice los numeros pares o impares añadido antes. Con formulario y funciones. -->
+    <form>
+        <input type="text" id="numero" value=" ">
+        <input type="button" onClick="Par_o_Impar()" value="Par o Impar">
+        <input type="button" onClick="Par()" value="Par">
+        <input type="button" onClick="Impar()" value="Impar">
+        <p>Resultado<p id="resultado"></p></p>
+    </form>
+    <script>
+        let numerosPares = [];
+        let numerosImpares = [];
+
+        function Par_o_Impar() {
+            let numero = parseFloat(document.getElementById("numero").value);
+            if (numero % 2 === 0) {
+                document.getElementById("resultado").innerHTML = numero + " es un número par.";
+                numerosPares.push(numero);
+            } else {
+                document.getElementById("resultado").innerHTML = numero + " es un número impar.";
+                numerosImpares.push(numero);
+            }
+        }
+
+        function Par() {
+            document.getElementById("resultado").innerHTML = "Números pares: " + numerosPares.join(", ");
+        }
+
+        function Impar() {
+            document.getElementById("resultado").innerHTML = "Números impares: " + numerosImpares.join(", ");
+        }
+
+    </script>
+</body>
+</html>
