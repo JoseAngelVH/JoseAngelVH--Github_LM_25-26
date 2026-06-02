@@ -1,14 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Ejercicio 5</title>
 </head>
 <body>
+    <p>Introduce Día de la Semana: <input type="text" id="diaInput"></p>
+    <button type="button" onclick="consultarServicio()">Buscar Responsable</button>
+    <p id="resultado"></p>
+
     <script>
-        
-        
+        // Array guardando pares de día - nombre
+        const turnos = [
+            { dia: "lunes", nombre: "María" },
+            { dia: "martes", nombre: "Luis" },
+            { dia: "miércoles", nombre: "Antonia" },
+            { dia: "miercoles", nombre: "Antonia" }, // Añadido por seguridad si escriben sin tilde
+            { dia: "jueves", nombre: "Pedro" },
+            { dia: "viernes", nombre: "Marisa" }
+        ];
+
+        function servicio(diaBuscado) {
+            let diaMinusculas = diaBuscado.toLowerCase();
+            
+            for (let i = 0; i < turnos.length; i++) {
+                if (turnos[i].dia === diaMinusculas) {
+                    return "Este día se encarga " + turnos[i].nombre;
+                }
+            }
+            return "No hay servicio";
+        }
+
+        function consultarServicio() {
+            let dia = document.getElementById("diaInput").value;
+            let respuesta = servicio(dia);
+            document.getElementById("resultado").textContent = respuesta;
+        }
     </script>
 </body>
 </html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicios 8, 8A y 8B</title>
+</head>
+<body>
+    <button type="button" onclick="ejecutarTodo()">Ejecutar Pruebas de Objetos</button>
+    <div id="consolaSimulada" style="background:#f0f0f0; padding:10px; font-family:monospace; margin-top:10px;"></div>
+
+    <script>
+        function ejecutarTodo() {
+            let divLog = document.getElementById("consolaSimulada");
+            divLog.innerHTML = ""; // Limpiar antes de mostrar
+
+            // ---- Ejercicio 8 ----
+            let estudiante = {
+                nombre: "Pedro",
+                curso: "1ASIR",
+                presentarse: function() {
+                    return "Hola, soy " + this.nombre + " y estoy en el curso " + this.curso;
+                }
+            };
+            console.log(estudiante.presentarse());
+            divLog.innerHTML += "<b>Ex 8:</b> " + estudiante.presentarse() + "<br>";
+
+            // ---- Ejercicio 8A ----
+            let auto = {
+                marca: "Toyota",
+                modelo: "Corolla"
+            };
+            
+            // Agregar propiedad dinámicamente
+            auto.anio = 2023;
+            console.log("Año asignado:", auto.anio);
+            divLog.innerHTML += "<b>Ex 8A (Asignado):</b> Año vale " + auto.anio + "<br>";
+
+            // Eliminar la propiedad
+            delete auto.anio;
+            console.log("Propiedad borrada. ¿Existe anio en auto?:", "anio" in auto);
+
+            // ---- Ejercicio 8B ----
+            if ("anio" in auto) {
+                divLog.innerHTML += "<b>Ex 8B:</b> La propiedad 'anio' SÍ existe en el objeto auto.<br>";
+            } else {
+                divLog.innerHTML += "<b>Ex 8B:</b> La propiedad 'anio' NO existe en el objeto auto (Fue borrada con éxito).<br>";
+            }
+        }
+    </script>
+</body>
+</html>

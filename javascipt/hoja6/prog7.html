@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 7</title>
+</head>
+<body>
+    <button type="button" onclick="ejecutarConteo()">Contar Elemento</button>
+    <p id="resultado"></p>
+
+    <script>
+        const miArreglo = ["manzana", "pera", "manzana", "platano", "manzana", "uva"];
+
+        function contarElemento(arreglo, elementoBuscado) {
+            let contador = 0;
+            for (let i = 0; i < arreglo.length; i++) {
+                if (arreglo[i] === elementoBuscado) {
+                    contador++;
+                }
+            }
+            return contador;
+        }
+
+        function ejecutarConteo() {
+            let total = contarElemento(miArreglo, "manzana");
+            document.getElementById("resultado").textContent = 
+                "El elemento 'manzana' aparece " + total + " veces en el arreglo.";
+        }
+    </script>
+</body>
+</html>

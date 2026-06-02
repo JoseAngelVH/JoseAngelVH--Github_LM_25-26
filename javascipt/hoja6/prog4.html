@@ -1,22 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
 <body>
+    <button type="button" onclick="iniciarLectura()">Empezar a introducir números</button>
+    <div id="resultado"></div>
+
     <script>
-        //4.-) Diseña un script que vaya leyendo números y guardándolos en un array. Una vez lleno mostrará el array y
-        //deberá decir cuantos números son pares y cuantos son impares. La entrada de datos termina cuando el usuario
-        //teclea 0 o un valor no numérico.
-        //Intenta resolverlo sin usar métodos del objeto array, solo indices y longitudes de arrays.
-        //No debe aceptar valores no numéricos (isNaN(valor) permite detectar valores no numéricos).
-        //Por ejemplo si tecleo: 3,5,4,6,7,8, 11 el script me dirá que el array de entrada es [3,5,4,6,7,8, 11] y que hay 3 pares
-        //y 4 impares.
+        function iniciarLectura() {
+            let numeros = [];
+            let contador = 0;
+            let continuar = true;
 
-        
+            while (continuar) {
+                let entrada = prompt("Introduce un número (0 o valor no numérico para terminar):");
+                
+                // Si cancela el prompt o mete vacío, lo tratamos como no numérico
+                if (entrada === null || entrada === "") {
+                    continuar = false;
+                } else {
+                    let valor = Number(entrada);
+                    
+                    // Comprobación si es NaN o es 0
+                    if (isNaN(valor) || valor === 0) {
+                        continuar = false;
+                    } else {
+                        numeros[contador] = valor; // Guardar usando el índice manual
+                        contador++;
+                    }
+                }
+            }
 
+            // Procesamiento de datos de forma tradicional (sin métodos de array)
+            let pares = 0;
+            let impares = 0;
+            let cadenaArray = "[";
+
+            for (let i = 0; i < contador; i++) {
+                cadenaArray += numeros[i];
+                if (i < contador - 1) {
+                    cadenaArray += ", ";
+                }
+
+                if (numeros[i] % 2 === 0) {
+                    pares++;
+                } else {
+                    impares++;
+                }
+            }
+            cadenaArray += "]";
+
+            document.getElementById("resultado").innerHTML = 
+                "<p>El array de entrada es: " + cadenaArray + "</p>" +
+                "<p>Hay " + pares + " pares y " + impares + " impares.</p>";
+        }
     </script>
 </body>
 </html>

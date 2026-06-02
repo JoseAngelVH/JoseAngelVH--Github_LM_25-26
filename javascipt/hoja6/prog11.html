@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicios 11A y 11B</title>
+</head>
+<body>
+    <h2>Ejercicio 11A - Una Persona JSON</h2>
+    <button type="button" onclick="procesarJSON_11A()">Visualizar Datos 11A</button>
+    <div id="resultado11A" style="font-family: monospace; margin-bottom: 20px;"></div>
+
+    <hr>
+
+    <h2>Ejercicio 11B - Varios Alumnos JSON</h2>
+    <button type="button" onclick="procesarJSON_11B()">Visualizar Datos 11B</button>
+    <div id="resultado11B" style="font-family: monospace;"></div>
+
+    <script>
+        // ---- 11A ----
+        const personaJSON = '{"nombre":"Ana","edad":25,"esEstudiante":true,"cursos":["Historia","Literatura"],"direccion":{"calle":"Avenida Siempre Viva 742","ciudad":"Springfield"}}';
+
+        function procesarJSON_11A() {
+            let personaObjeto = JSON.parse(personaJSON);
+            let capaDestino = document.getElementById("resultado11A");
+            capaDestino.innerHTML = ""; // Limpiar
+
+            for (let clave in personaObjeto) {
+                let valor = personaObjeto[clave];
+                
+                if (typeof valor === 'object' && !Array.isArray(valor)) {
+                    // Es un sub-objeto (ej: direccion)
+                    capaDestino.innerHTML += "<b>" + clave + ":</b><br>";
+                    for (let subClave in valor) {
+                        capaDestino.innerHTML += "&nbsp;&nbsp;&nbsp;&nbsp;" + subClave + " -> " + valor[subClave] + "<br>";
+                    }
+                } else if (Array.isArray(valor)) {
+                    // Es un array (ej: cursos)
+                    capaDestino.innerHTML += "<b>" + clave + ":</b> " + valor.join(", ") + "<br>";
+                } else {
+                    // Es un tipo de dato primitivo (texto, número, booleano)
+                    capaDestino.innerHTML += "<b>" + clave + ":</b> " + valor + "<br>";
+                }
+            }
+        }
+
+        // ---- 11B ----
+        // Declaramos un JSON que tiene un array que contiene a varios alumnos con la misma estructura compleja
+        const alumnosJSON = '[{"nombre":"Ana","edad":25,"esEstudiante":true,"cursos":["Historia","Literatura"],"direccion":{"calle":"Avenida Siempre Viva 742","ciudad":"Springfield"}},{"nombre":"Pedro","edad":21,"esEstudiante":false,"cursos":["Matemáticas","Física"],"direccion":{"calle":"Calle Mayor 12","ciudad":"Madrid"}}]';
+
+        function procesarJSON_11B() {
+            let listaAlumnos = JSON.parse(alumnosJSON);
+            let capaDestino = document.getElementById("resultado11B");
+            capaDestino.innerHTML = "";
+
+            for (let i = 0; i < listaAlumnos.length; i++) {
+                let alumno = listaAlumnos[i];
+                capaDestino.innerHTML += "<h3>Registro Alumno Nº " + (i + 1) + "</h3>";
+
+                for (let clave in alumno) {
+                    let valor = alumno[clave];
+
+                    if (typeof valor === 'object' && !Array.isArray(valor)) {
+                        capaDestino.innerHTML += "<b>" + clave + ":</b><br>";
+                        for (let subClave in valor) {
+                            capaDestino.innerHTML += "&nbsp;&nbsp;&nbsp;&nbsp;" + subClave + " -> " + valor[subClave] + "<br>";
+                        }
+                    } else if (Array.isArray(valor)) {
+                        capaDestino.innerHTML += "<b>" + clave + ":</b> " + valor.join(", ") + "<br>";
+                    } else {
+                        capaDestino.innerHTML += "<b>" + clave + ":</b> " + valor + "<br>";
+                    }
+                }
+                capaDestino.innerHTML += "<br><hr style='border-top:1px dashed #ccc;'>";
+            }
+        }
+    </script>
+</body>
+</html>

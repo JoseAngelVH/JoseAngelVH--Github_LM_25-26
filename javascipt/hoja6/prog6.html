@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 6</title>
+</head>
+<body>
+    <button type="button" onclick="procesarDuplicados()">Limpiar Array</button>
+    <p id="resultado"></p>
+
+    <script>
+        const original = [1, 2, 3, 2, 4, 1, 5, 3, 6];
+
+        function eliminarDuplicados(arr) {
+            let unicos = [];
+            for (let i = 0; i < arr.length; i++) {
+                // Comprobamos si el elemento ya está dentro de 'unicos'
+                if (!unicos.includes(arr[i])) {
+                    unicos.push(arr[i]);
+                }
+            }
+            return unicos;
+        }
+
+        function procesarDuplicados() {
+            let limpio = eliminarDuplicados(original);
+            document.getElementById("resultado").textContent = 
+                "Original: [" + original.join(", ") + "] -> Limpio: [" + limpio.join(", ") + "]";
+        }
+    </script>
+</body>
+</html>

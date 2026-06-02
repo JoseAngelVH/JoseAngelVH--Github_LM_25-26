@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicios 9 y 9ABC</title>
+</head>
+<body>
+    <button type="button" onclick="mostrarInformacion()">Ejecutar Bucles e Info</button>
+    <div id="resultado"></div>
+
+    <script>
+        function mostrarInformacion() {
+            let divContenedor = document.getElementById("resultado");
+            divContenedor.innerHTML = "";
+
+            // --- Parte 9ABC ---
+            let persona = {
+                nombre: "Carlos",
+                apellido: "García",
+                edad: 34
+            };
+
+            // Forma 1: Bucle for...in clásico
+            divContenedor.innerHTML += "<h3>Forma 1: Bucle for...in</h3>";
+            for (let propiedad in persona) {
+                divContenedor.innerHTML += propiedad + ": " + persona[propiedad] + "<br>";
+            }
+
+            // Forma 2: Usando Object.keys() con bucle for ordinario
+            divContenedor.innerHTML += "<h3>Forma 2: Object.keys()</h3>";
+            let claves = Object.keys(persona);
+            for (let i = 0; i < claves.length; i++) {
+                let clave = claves[i];
+                divContenedor.innerHTML += clave + ": " + persona[clave] + "<br>";
+            }
+
+            // Forma 3: Usando Object.entries()
+            divContenedor.innerHTML += "<h3>Forma 3: Object.entries()</h3>";
+            let entradas = Object.entries(persona);
+            for (let i = 0; i < entradas.length; i++) {
+                divContenedor.innerHTML += entradas[i][0] + ": " + entradas[i][1] + "<br>";
+            }
+
+            // --- Parte 9 ---
+            divContenedor.innerHTML += "<h3>Método mostrarInfo() con 'this'</h3>";
+            let producto = {
+                nombre: "Impresora 3D",
+                precio: 350,
+                mostrarInfo: function() {
+                    return "Producto: " + this.nombre + " | Precio: " + this.precio + "€";
+                }
+            };
+            
+            console.log(producto.mostrarInfo());
+            divContenedor.innerHTML += producto.mostrarInfo() + "<br>";
+        }
+    </script>
+</body>
+</html>

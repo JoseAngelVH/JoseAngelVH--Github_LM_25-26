@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 10</title>
+</head>
+<body>
+    <form>
+        <p>Nombre Alumno: <input type="text" id="alumnoNombre"></p>
+        <p>Nota Alumno: <input type="number" id="alumnoNota" step="0.1"></p>
+        <p>
+            <input type="button" value="Guarda" onclick="guardarAlumno()">
+            <input type="button" value="Visualiza" onclick="visualizarAlumnos()">
+        </p>
+    </form>
+
+    <p id="mensajeEstado" style="color: green; font-weight: bold;"></p>
+    <div id="listaAlumnos"></div>
+
+    <script>
+        // Array global para almacenar los objetos de alumnos
+        let registroAlumnos = [];
+
+        function guardarAlumno() {
+            let nom = document.getElementById("alumnoNombre").value;
+            let notaForm = parseFloat(document.getElementById("alumnoNota").value);
+
+            // Validar que los campos no estén vacíos
+            if (nom !== "" && !isNaN(notaForm)) {
+                let nuevoAlumno = {
+                    nombre: nom,
+                    nota: notaForm
+                };
+
+                registroAlumnos.push(nuevoAlumno);
+                
+                document.getElementById("mensajeEstado").textContent = "Objeto guardado";
+                
+                // Limpiar los inputs del formulario
+                document.getElementById("alumnoNombre").value = "";
+                document.getElementById("alumnoNota").value = "";
+            } else {
+                alert("Por favor, rellene correctamente ambos campos.");
+            }
+        }
+
+        function visualizarAlumnos() {
+            // Borrar aviso de guardado previo
+            document.getElementById("mensajeEstado").textContent = "";
+            
+            let contenedor = document.getElementById("listaAlumnos");
+            
+            if (registroAlumnos.length === 0) {
+                contenedor.innerHTML = "<p>No hay alumnos registrados todavía.</p>";
+                return;
+            }
+
+            let htmlContenido = "<h3>Listado de Alumnos:</h3><ul>";
+            for (let i = 0; i < registroAlumnos.length; i++) {
+                htmlContenido += "<li>Alumno: " + registroAlumnos[i].nombre + " - Nota: " + registroAlumnos[i].nota + "</li>";
+            }
+            htmlContenido += "</ul>";
+            
+            contenedor.innerHTML = htmlContenido;
+        }
+    </script>
+</body>
+</html>
